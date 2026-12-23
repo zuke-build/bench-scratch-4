@@ -8,7 +8,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  TURBO_CACHE_DIR: ${{ runner.temp }}/turbo-cache
+  TURBO_CACHE_DIR: ${{ github.workspace }}/.turbo/cache
 
 # Packages are built once, in the `build` job. It uploads Turbo's local task
 # cache (which holds every package's `dist/` outputs) as a run-scoped artifact.
@@ -32,7 +32,7 @@ jobs:
         uses: actions/download-artifact@v7
         with:
           name: turbo-build-cache
-          path: ${{ runner.temp }}/turbo-cache
+          path: ${{ github.workspace }}/.turbo/cache
       - name: Generate Prisma client
         run: pnpm --filter prisma-orm-demo prisma:generate
       - name: Build packages (restored from build job)
@@ -104,7 +104,7 @@ jobs:
         uses: actions/download-artifact@v7
         with:
           name: turbo-build-cache
-          path: ${{ runner.temp }}/turbo-cache
+          path: ${{ github.workspace }}/.turbo/cache
       - name: Build (restored from build job)
         run: pnpm build
       - name: Link built binaries
@@ -133,7 +133,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: turbo-build-cache
-          path: ${{ runner.temp }}/turbo-cache
+          path: ${{ github.workspace }}/.turbo/cache
           include-hidden-files: true
           retention-days: 1
 
@@ -175,7 +175,7 @@ jobs:
         uses: actions/download-artifact@v7
         with:
           name: turbo-build-cache
-          path: ${{ runner.temp }}/turbo-cache
+          path: ${{ github.workspace }}/.turbo/cache
       - name: Build packages (restored from build job, needed for bin linking)
         run: pnpm build
       - name: Link bins
@@ -221,7 +221,7 @@ jobs:
         uses: actions/download-artifact@v7
         with:
           name: turbo-build-cache
-          path: ${{ runner.temp }}/turbo-cache
+          path: ${{ github.workspace }}/.turbo/cache
       - name: Build (restored from build job)
         run: pnpm build
       - name: Run E2E tests
@@ -261,7 +261,7 @@ jobs:
         uses: actions/download-artifact@v7
         with:
           name: turbo-build-cache
-          path: ${{ runner.temp }}/turbo-cache
+          path: ${{ github.workspace }}/.turbo/cache
       - name: Build (restored from build job)
         run: pnpm build
       - name: Run Integration tests
@@ -301,7 +301,7 @@ jobs:
         uses: actions/download-artifact@v7
         with:
           name: turbo-build-cache
-          path: ${{ runner.temp }}/turbo-cache
+          path: ${{ github.workspace }}/.turbo/cache
       - name: Build (restored from build job)
         run: pnpm build
       - name: Generate coverage and report
