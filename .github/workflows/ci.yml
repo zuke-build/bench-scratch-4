@@ -10,6 +10,7 @@ concurrency:
 jobs:
   typecheck:
     name: Type Check
+    needs: build
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -21,6 +22,11 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Generate Prisma client
         run: pnpm --filter prisma-orm-demo prisma:generate
+      - name: Restore build cache
+        uses: actions/download-artifact@v7
+        with:
+          name: turbo-cache
+          path: .
       - name: Build packages
         run: pnpm build
       - name: Type check packages
@@ -76,6 +82,7 @@ jobs:
 
   fixtures:
     name: Fixtures
+    needs: build
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -85,6 +92,11 @@ jobs:
       - uses: pnpm/action-setup@91ab88e2619ed1f46221f0ba42d1492c02baf788 # v6.0.6
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Restore build cache
+        uses: actions/download-artifact@v7
+        with:
+          name: turbo-cache
+          path: .
       - name: Build
         run: pnpm build
       - name: Link built binaries
@@ -105,6 +117,14 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Build
         run: pnpm build
+      - name: Upload build cache
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: turbo-cache
+          include-hidden-files: true
+          path: |
+            node_modules/.cache/turbo
+            .turbo/cache
       - name: Check working tree is clean
         run: pnpm check:clean-tree
 
@@ -142,6 +162,11 @@ jobs:
       - uses: pnpm/action-setup@91ab88e2619ed1f46221f0ba42d1492c02baf788 # v6.0.6
       - name: Install dependencies (skip bin linking)
         run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Restore build cache
+        uses: actions/download-artifact@v7
+        with:
+          name: turbo-cache
+          path: .
       - name: Build packages (needed for bin linking)
         run: pnpm build
       - name: Link bins
@@ -183,6 +208,11 @@ jobs:
       - uses: pnpm/action-setup@91ab88e2619ed1f46221f0ba42d1492c02baf788 # v6.0.6
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Restore build cache
+        uses: actions/download-artifact@v7
+        with:
+          name: turbo-cache
+          path: .
       - name: Build
         run: pnpm build
       - name: Run E2E tests
@@ -218,6 +248,11 @@ jobs:
       - uses: pnpm/action-setup@91ab88e2619ed1f46221f0ba42d1492c02baf788 # v6.0.6
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Restore build cache
+        uses: actions/download-artifact@v7
+        with:
+          name: turbo-cache
+          path: .
       - name: Build
         run: pnpm build
       - name: Run Integration tests
@@ -253,6 +288,11 @@ jobs:
       - uses: pnpm/action-setup@91ab88e2619ed1f46221f0ba42d1492c02baf788 # v6.0.6
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Restore build cache
+        uses: actions/download-artifact@v7
+        with:
+          name: turbo-cache
+          path: .
       - name: Build
         run: pnpm build
       - name: Generate coverage and report
