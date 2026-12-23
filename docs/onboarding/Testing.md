@@ -18,9 +18,9 @@ pnpm coverage:packages  # Coverage for packages only
 
 CI runs on pull requests via GitHub Actions (`.github/workflows/ci.yml`):
 
-- **typecheck** + **lint**: Run in parallel, no dependencies
-- **build**: Compiles all packages
-- **test** + **test-e2e**: Run after build, require Postgres service
-- **coverage**: Generates coverage reports, uploaded as artifacts
+- **lint**: Runs with no dependencies
+- **build**: The only job that runs `pnpm build`. It uploads Turbo's local task cache (`node_modules/.cache/turbo`) as the `turbo-cache` artifact of the run
+- **typecheck**, **fixtures**, **test**, **test-e2e**, **test-integration**, **coverage**: Run after build. Each restores that cache with `gh run download`, so `pnpm build` and `^build` replay the outputs instead of recompiling. Test tasks are `cache: false` in `turbo.json`, so tests always really run
+- **test**, **test-e2e**, **test-integration**, **coverage** require the Postgres service
 
 Environment: Node 24.13.0, pnpm 10, Postgres 15. `TEST_TIMEOUT_MULTIPLIER=2` in CI.
