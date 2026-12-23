@@ -207,9 +207,17 @@ jobs:
                   npm install --legacy-peer-deps
                   npm install --no-save --legacy-peer-deps ../eslint
 
-            - name: Build workspaces (html-eslint)
+            # Sibling packages publish their types from dist/ and types/, which
+            # only exist after a build. Build them in dependency order, since
+            # `--workspaces` would build the plugin before its parser dependencies.
+            - name: Build dependencies (html-eslint)
               working-directory: html-eslint
-              run: npm run build --workspaces --if-present
+              run: |
+                  npm run build --workspace @html-eslint/types --if-present
+                  npm run build --workspace @html-eslint/core --if-present
+                  npm run build --workspace @html-eslint/template-syntax-parser --if-present
+                  npm run build --workspace @html-eslint/template-parser --if-present
+                  npm run build --workspace @html-eslint/parser --if-present
 
             - name: Run TSC
               working-directory: html-eslint
