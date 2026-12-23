@@ -28,7 +28,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh run download "$GITHUB_RUN_ID" --name turbo-cache --dir node_modules/.cache/turbo
+        run: gh run download "$GITHUB_RUN_ID" --name turbo-cache --dir .turbo/cache
       - name: Link bins
         run: pnpm install --frozen-lockfile
       - name: Generate Prisma client
@@ -100,7 +100,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh run download "$GITHUB_RUN_ID" --name turbo-cache --dir node_modules/.cache/turbo
+        run: gh run download "$GITHUB_RUN_ID" --name turbo-cache --dir .turbo/cache
       - name: Link built binaries
         run: pnpm install --frozen-lockfile
       - name: Check fixtures are up to date
@@ -123,7 +123,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: turbo-cache
-          path: node_modules/.cache/turbo
+          path: .turbo/cache
           if-no-files-found: error
           retention-days: 1
       - name: Check working tree is clean
@@ -167,7 +167,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh run download "$GITHUB_RUN_ID" --name turbo-cache --dir node_modules/.cache/turbo
+        run: gh run download "$GITHUB_RUN_ID" --name turbo-cache --dir .turbo/cache
       - name: Link bins
         run: pnpm install --frozen-lockfile
       - name: Start cloudflare-worker Postgres (5433, pg_stat_statements)
@@ -211,7 +211,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh run download "$GITHUB_RUN_ID" --name turbo-cache --dir node_modules/.cache/turbo
+        run: gh run download "$GITHUB_RUN_ID" --name turbo-cache --dir .turbo/cache
       - name: Link bins
         run: pnpm install --frozen-lockfile
       - name: Run E2E tests
@@ -251,7 +251,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh run download "$GITHUB_RUN_ID" --name turbo-cache --dir node_modules/.cache/turbo
+        run: gh run download "$GITHUB_RUN_ID" --name turbo-cache --dir .turbo/cache
       - name: Link bins
         run: pnpm install --frozen-lockfile
       - name: Run Integration tests
@@ -291,7 +291,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh run download "$GITHUB_RUN_ID" --name turbo-cache --dir node_modules/.cache/turbo
+        run: gh run download "$GITHUB_RUN_ID" --name turbo-cache --dir .turbo/cache
       - name: Link bins
         run: pnpm install --frozen-lockfile
       - name: Generate coverage and report
