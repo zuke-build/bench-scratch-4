@@ -12,6 +12,7 @@
     },
     "test": {
       "dependsOn": ["^build"],
+      "cache": false,
       "inputs": ["src/**", "test/**", "dist/**"],
       "env": ["TEST_TIMEOUT_MULTIPLIER"],
       "passThroughEnv": [
@@ -21,11 +22,13 @@
     },
     "test:journeys": {
       "dependsOn": ["^build"],
+      "cache": false,
       "inputs": ["src/**", "test/**", "dist/**"],
       "env": ["TEST_TIMEOUT_MULTIPLIER"]
     },
     "test:coverage": {
       "dependsOn": ["^build"],
+      "cache": false,
       "inputs": ["src/**", "test/**", "dist/**"],
       "outputs": ["coverage/**"],
       "env": ["TEST_TIMEOUT_MULTIPLIER"]
