@@ -207,13 +207,16 @@ jobs:
                   npm install --legacy-peer-deps
                   npm install --no-save --legacy-peer-deps ../eslint
 
-            - name: Show scripts
-              working-directory: html-eslint
-              run: cat package.json packages/eslint-plugin/package.json
+            - name: Verify plugin resolves the local eslint
+              working-directory: html-eslint/packages/eslint-plugin
+              run: |
+                  resolved=$(node -p "require('fs').realpathSync(require.resolve('eslint/package.json'))")
+                  echo "$resolved"
+                  test "$resolved" = "$(realpath ../../../eslint/package.json)"
 
             - name: Run TSC
-              working-directory: html-eslint
-              run: npm run check:types --if-present || npx tsc --noEmit -p packages/eslint-plugin
+              working-directory: html-eslint/packages/eslint-plugin
+              run: npm run ts
 
     are-the-types-wrong:
         name: Are the types wrong?
