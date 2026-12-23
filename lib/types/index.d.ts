@@ -746,7 +746,7 @@ export namespace Rule {
 		reachable: boolean;
 	}
 
-	type RuleMetaData = RulesMeta;
+	type RuleMetaDataRenamed = RulesMeta;
 
 	interface RuleContext
 		extends CoreRuleContext<{
