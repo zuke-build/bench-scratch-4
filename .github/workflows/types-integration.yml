@@ -204,15 +204,23 @@ jobs:
             - name: Install Packages (html-eslint)
               working-directory: html-eslint
               run: |
-                  npm install --legacy-peer-deps
-                  npm install --no-save --legacy-peer-deps ../eslint
-                  # The plugin has its own eslint devDependency; drop it so that
-                  # the local eslint installed above is the one that resolves.
-                  rm -rf packages/eslint-plugin/node_modules/eslint
+                  corepack enable
+                  yarn install --immutable
 
             - name: Build workspace dependencies
               working-directory: html-eslint
-              run: npm run build
+              run: yarn build
+
+            - name: Use local eslint in html-eslint
+              working-directory: html-eslint
+              run: |
+                  # Replace every installed copy of eslint (the plugin has its own
+                  # devDependency) with a link to the eslint checked out above.
+                  find . -type d -name eslint -path "*/node_modules/eslint" -prune -print0 \
+                      | while IFS= read -r -d '' dir; do
+                          rm -rf "$dir"
+                          ln -s "$GITHUB_WORKSPACE/eslint" "$dir"
+                      done
 
             - name: Verify plugin resolves the local eslint
               working-directory: html-eslint/packages/eslint-plugin
