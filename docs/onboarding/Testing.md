@@ -20,7 +20,7 @@ CI runs on pull requests via GitHub Actions (`.github/workflows/ci.yml`):
 
 - **lint**: Runs with no dependencies
 - **build**: The only job that runs `pnpm build`. It uploads Turbo's local task cache (`.turbo/cache`) as the `turbo-cache` artifact of the run
-- **typecheck**, **fixtures**, **test**, **test-e2e**, **test-integration**, **coverage**: Run after build. Each restores that cache with `gh run download`, so `pnpm build` and `^build` replay the outputs instead of recompiling. Test tasks are `cache: false` in `turbo.json`, so tests always really run
+- **typecheck**, **fixtures**, **test**, **test-e2e**, **test-integration**, **coverage**: Run after build. Each restores that cache with `gh run download`, then runs `pnpm build`, which replays the outputs from the cache instead of recompiling. Test tasks are `cache: false` in `turbo.json`, so tests always really run
 - **test**, **test-e2e**, **test-integration**, **coverage** require the Postgres service
 
 Environment: Node 24.13.0, pnpm 10, Postgres 15. `TEST_TIMEOUT_MULTIPLIER=2` in CI.

@@ -29,6 +29,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: gh run download "$GITHUB_RUN_ID" --name turbo-cache --dir .turbo/cache
+      - name: Build packages from the build job's cache
+        run: pnpm build
       - name: Link bins
         run: pnpm install --frozen-lockfile
       - name: Generate Prisma client
@@ -101,6 +103,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: gh run download "$GITHUB_RUN_ID" --name turbo-cache --dir .turbo/cache
+      - name: Build packages from the build job's cache
+        run: pnpm build
       - name: Link built binaries
         run: pnpm install --frozen-lockfile
       - name: Check fixtures are up to date
@@ -168,6 +172,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: gh run download "$GITHUB_RUN_ID" --name turbo-cache --dir .turbo/cache
+      - name: Build packages from the build job's cache
+        run: pnpm build
       - name: Link bins
         run: pnpm install --frozen-lockfile
       - name: Start cloudflare-worker Postgres (5433, pg_stat_statements)
@@ -212,6 +218,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: gh run download "$GITHUB_RUN_ID" --name turbo-cache --dir .turbo/cache
+      - name: Build packages from the build job's cache
+        run: pnpm build
       - name: Link bins
         run: pnpm install --frozen-lockfile
       - name: Run E2E tests
@@ -252,6 +260,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: gh run download "$GITHUB_RUN_ID" --name turbo-cache --dir .turbo/cache
+      - name: Build packages from the build job's cache
+        run: pnpm build
       - name: Link bins
         run: pnpm install --frozen-lockfile
       - name: Run Integration tests
@@ -292,6 +302,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: gh run download "$GITHUB_RUN_ID" --name turbo-cache --dir .turbo/cache
+      - name: Build packages from the build job's cache
+        run: pnpm build
       - name: Link bins
         run: pnpm install --frozen-lockfile
       - name: Generate coverage and report
